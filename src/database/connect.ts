@@ -1,4 +1,6 @@
 import mongoose from "mongoose";
+
+mongoose.set("sanitizeFilter", true);
 import config from "config";
 
 import Logger from "../../config/logger";
