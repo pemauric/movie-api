@@ -3,6 +3,7 @@ require('dotenv').config();
 //import modules
 import express from 'express';
 import config from 'config';
+import helmet from 'helmet';
 
 const app = express();
 
@@ -24,6 +25,7 @@ import morganMiddleware from './middleware/morgan';
 const port: number = config.get('port');
 
 //middleware
+app.use(helmet());
 app.use(morganMiddleware);
 app.use(express.json());
 app.use("/api/", router);  
